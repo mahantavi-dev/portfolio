@@ -1,0 +1,380 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #0a0a12;
+  color: #fff;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(100,100,255,0.3), transparent 70%);
+  top: -200px;
+  left: -200px;
+  filter: blur(120px);
+  animation: float1 10s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes float1 {
+  from { transform: translate(0,0); }
+  to { transform: translate(120px,100px); }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(15px);
+  background: rgba(15,15,20,0.6);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.name-main { color: #fff; }
+
+.name-accent {
+  background: linear-gradient(90deg,#6a5af9,#ff7bd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #aaa;
+  transition: 0.3s;
+}
+
+nav a:hover { color: #fff; }
+
+.menu-toggle { display: none; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.hero h1 {
+  font-size: 56px;
+  background: linear-gradient(90deg,#fff,#8f7bff,#ff7bd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  margin: 30px 0;
+  color: #aaa;
+}
+
+.btn {
+  background: linear-gradient(135deg,#6a5af9,#ff7bd5);
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: inline-block;
+  color: white;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(100,100,255,0.5);
+}
+
+/* Sections */
+.section {
+  padding: 140px 8%;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 60px;
+  font-size: 32px;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 40px;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+
+/* Skills */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 40px;
+}
+
+.skill-box {
+  background: rgba(255,255,255,0.05);
+  padding: 35px;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.skill-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+}
+
+/* Contact */
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.contact-link {
+  padding: 12px 26px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 30px;
+  text-decoration: none;
+  background: #111;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.contact-link:hover {
+  background: #444;
+  transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+  padding: 80px;
+  text-align: center;
+  color: #777;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .hero h1 { font-size: 36px; }
+  nav { display:none; }
+  nav.active { display:flex; flex-direction:column; }
+  .menu-toggle { display:block; cursor:pointer; }
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+.project-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: 0.4s ease;
+}
+
+/* Overlay */
+.project-info {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 15px;
+  transform: translateY(100%);
+  transition: 0.4s ease;
+}
+
+.project-card:hover .project-info {
+  transform: translateY(0);
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.project-info h3 {
+  margin: 0 0 10px 0;
+}
+
+.live-btn {
+  text-decoration: none;
+  background: #fff;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.live-btn:hover {
+  background: #ddd;
+}
+
+@media (max-width: 600px) {
+  .contact-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #0f0f0f;
+}
+
+.contact-section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.contact-subtitle {
+  color: #aaa;
+  margin-bottom: 50px;
+  font-size: 16px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.contact-card {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.contact-card span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.contact-card h3 {
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* Hover Effect */
+.contact-card:hover {
+  transform: translateY(-6px);
+  border: 1px solid #00f7ff;
+  box-shadow: 0 10px 25px rgba(0, 247, 255, 0.2);
+}
+
+/* EMAIL TEXT STYLE */
+.email-text {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.email-text a {
+  color: #00f7ff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s ease;
+  word-break: break-all;
+}
+
+/* Hover Effect */
+.email-text a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px #00f7ff;
+}
+
+/* Base Contact Card */
+.contact-card {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s ease;
+  border: 1px solid #222;
+  display: block;
+}
+
+/* Hover Effect */
+.contact-card:hover {
+  transform: translateY(-6px);
+  border: 1px solid #00f7ff;
+  box-shadow: 0 10px 30px rgba(0, 247, 255, 0.15);
+}
+
+/* Icon */
+.contact-card span {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Title */
+.contact-card h3 {
+  margin-bottom: 6px;
+}
+
+/* Description */
+.contact-card p {
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* Special Gmail Accent */
+.gmail-card:hover {
+  border: 1px solid #ea4335;
+  box-shadow: 0 10px 30px rgba(234, 67, 53, 0.25);
+}
